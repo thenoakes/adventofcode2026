@@ -16,16 +16,12 @@ let counts = Dictionary(
 
 let ordered = counts.sorted { (a, b) in a.value > b.value }
 
-func productReducer(acc: Int, next: (key: String.SubSequence, value: Int)) -> Int {
-  if let nextVal = Int(next.key) { acc * nextVal } else { 1 }
-}
-
 func part1() -> Int {
-  ordered.prefix(3).reduce(1, productReducer)
+  ordered.prefix(3).compactMap { Int($0.key) }.reduce(1, *)
 }
 
 func part2() -> Int {
-  ordered.suffix(3).reduce(1, productReducer)
+  ordered.suffix(3).compactMap { Int($0.key) }.reduce(1, *)
 }
 
 print("Part 1:", part1())
