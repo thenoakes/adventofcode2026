@@ -1,5 +1,6 @@
 .DS_Store
 .build/
+.swiftpm/
 .vscode/
 
 # Puzzle inputs (and examples) are personal; Advent of Code asks that they are not shared.

@@ -22,6 +22,13 @@ else
   echo "created $file"
 fi
 
+# Register the day in Package.swift so editors and `swift run` know about it.
+if [[ -f Package.swift ]] && ! grep -q "\"day$nn\"" Package.swift; then
+  sed -i '' "s|^\( *\)// new-day.sh inserts new days above this line|\1\"day$nn\",\\
+&|" Package.swift
+  echo "added day$nn to Package.swift"
+fi
+
 touch "inputs/day$nn.example.txt"
 
 input="inputs/day$nn.txt"

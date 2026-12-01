@@ -103,6 +103,20 @@ if let m = "x=12, y=-3".firstMatch(of: #/x=(-?\d+), y=(-?\d+)/#) {
 }
 ```
 
-## Editor support
+## Editor support (Package.swift)
 
-Any editor works. For autocomplete and errors as you type in VS Code, install the Swift extension. It handles loose `.swift` files, though with a little less help than in a full Swift package.
+`Package.swift` is only there for editors. It makes each `dayNN.swift` its own executable target, so VS Code (with the Swift extension) or Xcode gives full code completion, jump-to-definition and error checking. Open the repo root folder in VS Code.
+
+Each day is still one standalone file: days can't see each other's code, and `swift -O day01.swift` works exactly as before. You can also run through the package:
+
+```bash
+swift run -c release day01
+```
+
+```bash
+swift run -c release day01 inputs/day01.example.txt
+```
+
+`scripts/new-day.sh` adds each new day to the `days` list in `Package.swift`. If you create a day file by hand, add its name there yourself. The list is written out by hand on purpose: SwiftPM caches the manifest and only re-reads it when the file's text changes, so finding day files automatically would miss new ones.
+
+`Package.swift` uses Swift 5 language mode, which is what `swift file.swift` uses, so both ways of running behave the same.
