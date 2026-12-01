@@ -6,14 +6,13 @@
 // Run a day as a plain script:      swift -O day01.swift
 // or through the package:           swift run -c release day01
 //
-// scripts/new-day.sh adds each new day to the list below.
+// Add each new day to the list below.
 
 import Foundation
 import PackageDescription
 
 let days = [
     "day01",
-    // new-day.sh inserts new days above this line
 ]
 
 // Every other file and folder in the repo root, so each target compiles only its own day file.
