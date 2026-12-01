@@ -3,51 +3,29 @@ import Foundation
 let inputPath = CommandLine.arguments.dropFirst().first ?? "inputs/day01.txt"
 
 guard let raw = try? String(contentsOfFile: inputPath, encoding: String.Encoding.utf8)
-else {
-  exit(1)
-}
+else { exit(1) }
 
 let input = raw.trimmingCharacters(in: CharacterSet.newlines)
 let lines = input.split(separator: "\n", omittingEmptySubsequences: false)
 
-  // Unsorted dictionary of [value: frequency]
-  let counts = Dictionary(
-    lines.map { x in (x, 1) },
-    uniquingKeysWith: +
-  )
+// Unsorted dictionary of [value: frequency]
+let counts = Dictionary(
+  lines.map { x in (x, 1) },
+  uniquingKeysWith: +
+)
 
-  let ordered = counts.sorted { $0.value > $1.value }
+let ordered = counts.sorted { (a, b) in a.value > b.value }
+
+func productReducer(acc: Int, next: (key: String.SubSequence, value: Int)) -> Int {
+  if let nextVal = Int(next.key) { acc * nextVal } else { 1 }
+}
 
 func part1() -> Int {
-  let topThree = ordered.prefix(3)
-
-  let solution = topThree.reduce(
-    1,
-    { (acc, next) in
-      if let nextVal = Int(next.key) {
-        acc * nextVal
-      } else {
-        1
-      }
-    })
-
-  return solution
+  ordered.prefix(3).reduce(1, productReducer)
 }
 
 func part2() -> Int {
-  let bottomThree = ordered.suffix(3)
-
-  let solution = bottomThree.reduce(
-    1,
-    { (acc, next) in
-      if let nextVal = Int(next.key) {
-        acc * nextVal
-      } else {
-        1
-      }
-    })
-
-  return solution
+  ordered.suffix(3).reduce(1, productReducer)
 }
 
 print("Part 1:", part1())
