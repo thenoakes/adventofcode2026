@@ -2,10 +2,10 @@ import Foundation
 
 let inputPath = CommandLine.arguments.dropFirst().first ?? "inputs/day01.txt"
 
-guard let raw = try? String(contentsOfFile: inputPath, encoding: String.Encoding.utf8)
+guard let raw = try? String(contentsOfFile: inputPath, encoding: .utf8)
 else { exit(1) }
 
-let input = raw.trimmingCharacters(in: CharacterSet.newlines)
+let input = raw.trimmingCharacters(in: .newlines)
 let lines = input.split(separator: "\n", omittingEmptySubsequences: false)
 
 // Unsorted dictionary of [value: frequency]
