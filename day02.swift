@@ -16,7 +16,7 @@ enum Waypoint: Int, CaseIterable {
     // the raw values
     let dist = next.rawValue - self.rawValue
 
-    let count = Waypoint.allCases.count
+    let count = Self.allCases.count
 
     // This might be negative if the distance is across
     // multiple sequences - adjust for it by adding the
@@ -26,17 +26,16 @@ enum Waypoint: Int, CaseIterable {
     return naiveCount == 0 ? count : naiveCount
   }
 
-  static func parse(input: String) -> Waypoint? {
-    for w in Waypoint.allCases {
-      if String(describing: w) == input {
-        return w
-      }
-    }
-    return nil
+  // Failable constructor
+  init?(_ ch: Character) {
+    guard let w = Self.allCases.first(where: { "\($0)" == String(ch) })
+    else { return nil }
+    self = w
   }
+
 }
 
-let instructions = input.compactMap { Waypoint.parse(input: String($0)) }
+let instructions = input.compactMap(Waypoint.init)
 
 func part1() -> Int {
   var currentPos = Waypoint.r
@@ -49,4 +48,3 @@ func part1() -> Int {
 }
 
 print("Part 1:", part1())
-
