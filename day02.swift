@@ -9,39 +9,40 @@ let input = raw.trimmingCharacters(in: .newlines)
 
 enum Waypoint: Int, CaseIterable {
   case r, o, y, g, b, v
+  static let count = allCases.count
 
-  func advanceTo(_ next: Waypoint) -> Int {
+  func distance(to next: Waypoint) -> Int {
     // Assuming an infinitely repeating sequence,
     // get a representative distance by subtracting
     // the raw values
-    let dist = next.rawValue - self.rawValue
-
-    let count = Self.allCases.count
+    let dist = next.rawValue - rawValue
 
     // This might be negative if the distance is across
     // multiple sequences - adjust for it by adding the
     // sequence length and using modulo to clamp it
-    let naiveCount = (dist + count) % count
+    let naiveCount = (dist + Self.count) % Self.count
 
-    return naiveCount == 0 ? count : naiveCount
+    return naiveCount == 0 ? Self.count : naiveCount
   }
 
-  // Failable constructor
-  init?(_ ch: Character) {
+  init(_ ch: Character) {
     guard let w = Self.allCases.first(where: { "\($0)" == String(ch) })
-    else { return nil }
+    else {
+      // Crash on any unparseable instructions
+      fatalError("Unknown waypoint: \(ch)")
+    }
     self = w
   }
 
 }
 
-let instructions = input.compactMap(Waypoint.init)
+let instructions = input.map { Waypoint($0) }
 
 func part1() -> Int {
   var currentPos = Waypoint.r
   var distance = 0
   for i in instructions {
-    distance += currentPos.advanceTo(i)
+    distance += currentPos.distance(to: i)
     currentPos = i
   }
   return distance
