@@ -31,21 +31,25 @@ struct Square: Hashable {
   var coords: [Coord] { [tl, tr, bl, br] }
 }
 
+extension Square {
+  init(at tl: Coord, withSide side: Int) {
+    self.tl = tl
+    self.tr = Coord(x: tl.x + side, y: tl.y)
+    self.bl = Coord(x: tl.x, y: tl.y + side)
+    self.br = Coord(x: tl.x + side, y: tl.y + side)
+  }
+}
+
 func part1() -> Int {
   let squares = Set(
     trees.flatMap({
       tl in
-      // Tree is 'top left' - iterate through increasing sizes of 
+      // Tree is 'top left' - iterate through increasing sizes of
       // squares and check corners against the set of trees
       let maxLength = min(size - tl.x, size - tl.y)
       return (1...maxLength).compactMap({
         sideLength in
-        let sq = Square(
-          tl: tl,
-          tr: Coord(x: tl.x + sideLength, y: tl.y),
-          bl: Coord(x: tl.x, y: tl.y + sideLength),
-          br: Coord(x: tl.x + sideLength, y: tl.y + sideLength)
-        )
+        let sq = Square(at: tl, withSide: sideLength)
         return sq.coords.allSatisfy(trees.contains) ? sq : nil
       })
 
