@@ -38,6 +38,8 @@ enum Waypoint: Int, CaseIterable {
 
 let instructions = input.map { Waypoint($0) }
 
+
+
 func part1() -> Int {
   var currentPos = Waypoint.r
   var distance = 0
@@ -49,3 +51,18 @@ func part1() -> Int {
 }
 
 print("Part 1:", part1())
+
+let groupedMoves = Dictionary(
+  instructions.map { x in (x, 1) },
+  uniquingKeysWith: +
+)
+
+func part2() -> Int {
+  var currentPos = Waypoint.r
+  var distance = 0
+  for i in instructions {
+    distance += currentPos.distance(to: i)
+    currentPos = i
+  }
+  return distance
+}
